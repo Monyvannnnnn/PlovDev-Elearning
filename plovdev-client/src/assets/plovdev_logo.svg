@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50">
+  <text x="10" y="34" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28px" font-weight="800" letter-spacing="-0.5px">
+    <tspan fill="#0f172a">&lt; </tspan>
+    <tspan fill="#0f172a">Plov</tspan>
+    <tspan fill="#f5c200">Dev</tspan>
+    <tspan fill="#0f172a"> /&gt;</tspan>
+  </text>
+</svg>

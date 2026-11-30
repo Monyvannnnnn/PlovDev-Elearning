@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function() {
+        if (localStorage.getItem('admin-dark-mode') === 'true') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="description" content="PlovDev – Learn programming, grow your career." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <title>PlovDev</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="https://checkout.payway.com.kh/plugins/checkout2-0.js"></script>
+    <script>
+      // Ensure AbaPayway is attached to window in environments where const variables 
+      // are placed in global lexical scope instead of the window object.
+      (function() {
+        var checkInterval = setInterval(function() {
+          if (typeof AbaPayway !== 'undefined') {
+            window.AbaPayway = AbaPayway;
+            clearInterval(checkInterval);
+          }
+        }, 200);
+        // Clear after 10 seconds to prevent running indefinitely if loading fails
+        setTimeout(function() {
+          clearInterval(checkInterval);
+        }, 10000);
+      })();
+    </script>
+  </body>
+</html>
