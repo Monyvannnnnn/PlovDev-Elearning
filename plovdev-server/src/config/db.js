@@ -1,4 +1,5 @@
 require('dotenv').config();
+const pg = require('pg');
 
 module.exports = {
 
@@ -9,6 +10,7 @@ module.exports = {
     "host": process.env.DB_HOST,
     "port": process.env.DB_PORT || 5432, 
     "dialect": "postgres",
+    "dialectModule": pg,
     "dialectOptions": process.env.DB_SSL === 'true' ? {                    
       "ssl": {
         "require": true,
@@ -31,6 +33,7 @@ module.exports = {
     "host": process.env.DB_HOST,
     "port": process.env.DB_PORT || 5432,  
     "dialect": "postgres",
+    "dialectModule": pg,
     "dialectOptions": process.env.DB_SSL === 'true' ? {                    
       "ssl": {
         "require": true,
@@ -53,6 +56,7 @@ module.exports = {
     "host": process.env.DB_HOST,
     "port": process.env.DB_PORT || 5432, 
     "dialect": "postgres",
+    "dialectModule": pg,
     "dialectOptions": process.env.DB_SSL === 'true' ? {                    
       "ssl": {
         "require": true,
