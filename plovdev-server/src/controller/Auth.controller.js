@@ -869,17 +869,26 @@ const withdraw = async (req, res) => {
 
 // ─── GOOGLE OAUTH CALLBACK ────────────────────────────────────────────────────
 const loginWIthGoogle = async (req, res) => {
+  const getClientUrl = () => {
+    let url = process.env.FRONTEND_URL;
+    if (process.env.VERCEL && (!url || url.includes("localhost"))) {
+      return "https://plovdev-client.vercel.app";
+    }
+    return (url || "http://localhost:5173").trim().replace(/\/$/, "");
+  };
+  const frontendBase = getClientUrl();
+
   try {
     const user = req.user;
 
     if (!user) {
-      return res.redirect(`${process.env.FRONTEND_URL}/login?error=user_not_found`);
+      return res.redirect(`${frontendBase}/login?error=user_not_found`);
     }
 
     const { Users } = require("../models");
     const dbUser = await Users.findByPk(user.id);
     if (!dbUser || !dbUser.is_active || dbUser.is_blocked) {
-      return res.redirect(`${process.env.FRONTEND_URL}/login?error=suspended`);
+      return res.redirect(`${frontendBase}/login?error=suspended`);
     }
 
     const { accessToken, rawRefreshToken } = await issueTokenPair(user);
@@ -892,10 +901,9 @@ const loginWIthGoogle = async (req, res) => {
 
     // Redirect to frontend with token query param fallback
     // This ensures smooth instant sign-in even if cross-port localhost cookie blocking occurs
-    const frontendBase = (process.env.FRONTEND_URL || "http://localhost:5173").trim().replace(/\/$/, "");
     res.redirect(`${frontendBase}/oauth-callback?token=${encodeURIComponent(accessToken)}`);
   } catch (error) {
-    res.redirect(`${process.env.FRONTEND_URL}/login?error=server_error`);
+    res.redirect(`${frontendBase}/login?error=server_error`);
   }
 };
 

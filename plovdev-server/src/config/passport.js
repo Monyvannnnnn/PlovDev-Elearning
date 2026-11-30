@@ -4,7 +4,12 @@ const { Users } = require('../models'); // Path to your Sequelize models
 const { generateUsername } = require('../utils/generateForUser');
 const clientID = process.env.GOOGLE_CLIENT_ID;
 const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-const callbackURL = process.env.GOOGLE_CALLBACK_URL;
+let callbackURL = process.env.GOOGLE_CALLBACK_URL;
+
+// On Vercel, automatically ensure production callback URL if not set or set to localhost
+if (process.env.VERCEL && (!callbackURL || callbackURL.includes("localhost"))) {
+  callbackURL = "https://plovdev-server.vercel.app/api/v1/auth/google/callback";
+}
 
 if (process.env.NODE_ENV === "production" && (!clientID || !clientSecret || !callbackURL)) {
   throw new Error("CRITICAL: Missing required Google OAuth environment variables (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_CALLBACK_URL) in production!");

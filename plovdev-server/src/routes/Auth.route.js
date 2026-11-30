@@ -45,7 +45,9 @@ router.get('/auth/google', /* #swagger.tags = ['Auth'] */
 router.get('/auth/google/callback', /* #swagger.tags = ['Auth'] */
   (req, res, next) => {
     passport.authenticate('google', { session: false }, (err, user, info) => {
-      const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+      const frontendUrl = (process.env.VERCEL && (!process.env.FRONTEND_URL || process.env.FRONTEND_URL.includes("localhost")))
+        ? 'https://plovdev-client.vercel.app'
+        : (process.env.FRONTEND_URL || 'http://localhost:5173').trim().replace(/\/$/, "");
       if (err) {
         if (err.message === 'email_exists_local') {
           return res.redirect(`${frontendUrl}/login?error=email_exists_local`);
