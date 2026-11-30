@@ -311,19 +311,21 @@ const syncCourseStudentCounts = async () => {
 };
 
 // Start background monthly payout scheduler and run on startup for instant updates
-if (process.env.NODE_ENV !== 'test' && isFirstInstance) {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL && isFirstInstance) {
   startPayoutCron();
   runPayoutsCalculationJob();
   startJobCron();
   runExpiredJobsJob();
 } else if (process.env.NODE_ENV !== 'test') {
-  logger.info(`[Startup] Skipping background crons and startup payout calculation on PM2 instance ${process.env.NODE_APP_INSTANCE}`);
+  logger.info(`[Startup] Skipping background crons on non-primary or serverless instance`);
 }
 
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   server.listen(port, () => {
     logger.info(`Running on port: ${port}`)
   })
 }
 
-module.exports = { app, server };
+module.exports = app;
+module.exports.app = app;
+module.exports.server = server;
